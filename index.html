@@ -32,8 +32,8 @@
 
       body {
         margin: 0;
-        font-family: Arial, Helvetica, sans-serif;
-        background: var(--bg);
+        font-family: "Times New Roman", Times, serif;
+        background: var(--panel);
         color: var(--text);
         line-height: 1.7;
       }
@@ -54,69 +54,21 @@
         padding: 0 24px;
       }
 
-      header {
-        background: rgba(18, 63, 54, 0.96);
-        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-        position: sticky;
-        top: 0;
-        z-index: 10;
-        backdrop-filter: blur(8px);
-      }
-
-      .nav {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        min-height: 72px;
-      }
-
-      .brand {
-        font-size: 1.2rem;
-        font-weight: 700;
-        letter-spacing: 0.08em;
-        color: var(--text-on-dark);
-      }
-
-      .nav-links {
-        display: flex;
-        gap: 28px;
-        font-size: 0.98rem;
-      }
-
-      .nav-links a {
-        color: var(--text-on-dark);
-        text-decoration: none;
-        opacity: 0.9;
-      }
-
-      .nav-links a:hover {
-        opacity: 1;
-      }
-
       .hero {
-        padding: 90px 0 70px;
+        padding: 48px 0 0;
+      }
+
+      .content-panel {
+        max-width: 1100px;
+        width: calc(100% - 48px);
+        margin: 40px auto;
+        border: 8px double var(--accent);
+        background: var(--bg);
       }
 
       .hero-content {
-        background: linear-gradient(135deg, rgba(18, 63, 54, 0.96), rgba(42, 107, 92, 0.98));
-        color: var(--text-on-dark);
-        border-radius: 30px;
-        padding: clamp(32px, 5vw, 60px);
-        box-shadow: 0 18px 48px var(--shadow);
-      }
-
-      .eyebrow {
-        display: inline-block;
-        background: rgba(196, 154, 69, 0.18);
-        color: #F8E7B7;
-        border: 1px solid rgba(196, 154, 69, 0.3);
-        font-size: 0.8rem;
-        font-weight: 700;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        padding: 8px 12px;
-        border-radius: 999px;
-        margin-bottom: 20px;
+        color: var(--text);
+        text-align: center;
       }
 
       h1 {
@@ -128,47 +80,17 @@
 
       .lead {
         font-size: 1.12rem;
-        color: var(--muted-on-dark);
+        color: var(--muted);
         max-width: 700px;
-        margin: 0 0 28px;
-      }
-
-      .cta-row {
-        display: flex;
-        gap: 16px;
-        flex-wrap: wrap;
-      }
-
-      .btn {
-        display: inline-block;
-        padding: 14px 22px;
-        border-radius: 999px;
-        font-weight: 700;
-        transition: 0.2s ease;
-        text-decoration: none;
-      }
-
-      .btn-primary {
-        background: var(--accent);
-        color: #123F36;
-      }
-
-      .btn-primary:hover {
-        background: #D8B772;
-      }
-
-      .btn-secondary {
-        border: 1px solid rgba(255, 255, 255, 0.25);
-        background: rgba(255, 255, 255, 0.04);
-        color: var(--text-on-dark);
-      }
-
-      .btn-secondary:hover {
-        background: rgba(255, 255, 255, 0.08);
+        margin: 0 auto 28px;
       }
 
       section {
-        padding: 70px 0;
+        padding: 0;
+      }
+
+      #contact {
+        padding-bottom: 40px;
       }
 
       .section-title {
@@ -183,23 +105,19 @@
       }
 
       .card {
-        background: var(--panel);
-        color: var(--text-on-dark);
-        border-radius: 24px;
-        padding: clamp(24px, 3vw, 32px);
-        box-shadow: 0 12px 30px var(--shadow);
+        color: var(--text);
       }
 
       .card h3 {
         margin: 0 0 16px;
         font-size: clamp(1.3rem, 2vw, 1.7rem);
-        color: #FDEFC4;
+        color: var(--panel);
       }
 
       .card ul {
         margin: 0;
         padding-left: 22px;
-        color: var(--muted-on-dark);
+        color: var(--text);
       }
 
       .card li {
@@ -207,11 +125,7 @@
       }
 
       .highlight-box {
-        background: var(--panel-soft);
-        border: 1px solid var(--border);
-        border-radius: 24px;
-        padding: clamp(24px, 3vw, 32px);
-        box-shadow: 0 12px 24px rgba(18, 63, 54, 0.04);
+        background: transparent;
       }
 
       .highlight-box h3 {
@@ -239,72 +153,42 @@
       }
 
       .contact-box {
-        background: var(--panel-alt);
-        color: var(--text-on-dark);
-        border-radius: 24px;
-        padding: clamp(24px, 3vw, 32px);
+        color: var(--text);
       }
 
       .contact-box p {
         margin: 12px 0;
-        color: var(--muted-on-dark);
+        color: var(--text);
       }
 
       .contact-box a {
-        color: #FDEFC4;
+        color: var(--panel);
       }
 
       footer {
         padding: 32px 0 60px;
-        color: var(--panel);
+        color: var(--text-on-dark);
         text-align: center;
         font-weight: 600;
       }
 
       @media (max-width: 760px) {
-        .nav {
-          flex-direction: column;
-          justify-content: center;
-          gap: 14px;
-          padding: 18px 0;
-        }
-
-        .nav-links {
-          gap: 16px;
-          flex-wrap: wrap;
-          justify-content: center;
-        }
-
-        section {
-          padding: 50px 0;
+        .content-panel {
+          width: calc(100% - 32px);
+          border-width: 6px;
         }
       }
     </style>
   </head>
   <body>
-    <header>
-      <div class="container nav">
-        <div class="brand">SARAH BHAS</div>
-        <nav class="nav-links" aria-label="Main navigation">
-          <a href="#interests">Interests</a>
-          <a href="#contact">Contact</a>
-        </nav>
-      </div>
-    </header>
-
-    <main>
+    <main class="content-panel">
       <section class="hero">
         <div class="container">
           <div class="hero-content">
-            <div class="eyebrow">Welcome</div>
             <h1>Sarah Bhas</h1>
             <p class="lead">
               Trying to build the communities I want to see in the world
             </p>
-            <div class="cta-row">
-              <a class="btn btn-primary" href="#contact">Contact</a>
-              <a class="btn btn-secondary" href="#interests">Interests</a>
-            </div>
           </div>
         </div>
       </section>
