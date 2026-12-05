@@ -6,7 +6,7 @@
     <title>Sarah Bhas | Personal Website</title>
     <meta
       name="description"
-      content="Personal website for Sarah Bhas — community building, partner dancing, software engineering."
+      content="Personal website for Sarah Bhaskaran — community building, partner dancing, software engineering."
     />
     <style>
       :root {
@@ -22,6 +22,13 @@
         --accent-soft: #EEDDAC;
         --border: rgba(18, 63, 54, 0.18);
         --shadow: rgba(18, 63, 54, 0.12);
+        --space-xs: 0.25rem;
+        --space-sm: 0.5rem;
+        --space-md: 1rem;
+        --space-lg: 1.5rem;
+        --space-xl: 2rem;
+        --space-2xl: 3rem;
+        --frame-side-padding: clamp(2rem, 5vw, 3.5rem);
       }
 
       * { box-sizing: border-box; }
@@ -35,7 +42,13 @@
         font-family: "Times New Roman", Times, serif;
         background: var(--panel);
         color: var(--text);
-        line-height: 1.7;
+        line-height: 1.6;
+      }
+
+      h1,
+      h2,
+      h3 {
+        line-height: 1.2;
       }
 
       a {
@@ -48,60 +61,90 @@
         opacity: 0.82;
       }
 
-      .container {
-        max-width: 1100px;
-        margin: 0 auto;
-        padding: 0 24px;
-      }
-
       .hero {
-        padding: 48px 0 0;
+        padding-top: var(--space-2xl);
+        text-align: center;
       }
 
       .content-panel {
         max-width: 1100px;
         width: calc(100% - 48px);
-        margin: 40px auto;
+        margin: var(--space-2xl) auto var(--space-xl);
         border: 8px double var(--accent);
         background: var(--bg);
       }
 
-      .hero-content {
-        color: var(--text);
-        text-align: center;
+      .content-panel > section {
+        padding-right: var(--frame-side-padding);
+        padding-left: var(--frame-side-padding);
       }
 
       h1 {
         font-size: clamp(2.7rem, 5vw, 5rem);
-        line-height: 1.02;
-        margin: 0 0 18px;
+        line-height: 1.05;
+        margin: 0 0 var(--space-md);
         letter-spacing: -0.04em;
+        color: var(--panel);
+      }
+
+      h1::after {
+        content: "";
+        display: block;
+        width: 4rem;
+        height: 2px;
+        margin: var(--space-sm) auto 0;
+        background: var(--accent);
       }
 
       .lead {
         font-size: 1.12rem;
-        color: var(--muted);
+        color: var(--panel-alt);
         max-width: 700px;
-        margin: 0 auto 28px;
+        margin: 0 auto var(--space-md);
+      }
+
+      .section-nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: var(--space-sm) var(--space-lg);
       }
 
       section {
-        padding: 0;
+        padding-top: 0;
+        padding-bottom: 0;
+      }
+
+      section + section {
+        margin-top: var(--space-2xl);
       }
 
       #contact {
-        padding-bottom: 40px;
+        padding-bottom: var(--space-xl);
       }
 
-      .section-title {
+      section > h2 {
         font-size: clamp(2rem, 3vw, 2.8rem);
-        margin: 0 0 28px;
+        margin: 0 0 var(--space-lg);
         color: var(--panel);
       }
 
-      .stack {
+      section > h2::after {
+        content: "";
+        display: block;
+        width: 3rem;
+        height: 2px;
+        margin-top: var(--space-xs);
+        background: var(--accent);
+      }
+
+      #about {
         display: grid;
-        gap: 26px;
+        gap: var(--space-lg);
+      }
+
+      #about > h2 {
+        margin-bottom: 0;
       }
 
       .card {
@@ -109,64 +152,38 @@
       }
 
       .card h3 {
-        margin: 0 0 16px;
+        margin: 0 0 var(--space-sm);
         font-size: clamp(1.3rem, 2vw, 1.7rem);
         color: var(--panel);
       }
 
-      .card ul {
+      .card ul,
+      .card ol {
         margin: 0;
         padding-left: 22px;
         color: var(--text);
       }
 
       .card li {
-        margin: 10px 0;
-      }
-
-      .highlight-box {
-        background: transparent;
-      }
-
-      .highlight-box h3 {
-        margin-top: 0;
-        color: var(--panel);
-      }
-
-      .highlight-box ul,
-      .highlight-box ol {
-        margin: 0;
-        padding-left: 22px;
-        color: var(--text);
-      }
-
-      .highlight-box li {
-        margin: 10px 0;
+        margin: var(--space-sm) 0;
       }
 
       .sublist {
-        margin-top: 8px;
+        margin-top: var(--space-sm);
       }
 
       .sublist li {
-        margin: 6px 0;
+        margin: var(--space-xs) 0;
       }
 
-      .contact-box {
+      #links p,
+      #contact p {
+        margin: var(--space-sm) 0;
         color: var(--text);
-      }
-
-      .contact-box p {
-        margin: 12px 0;
-        color: var(--text);
-      }
-
-      .contact-box a {
-        color: var(--panel);
       }
 
       footer {
-        padding: 32px 0 60px;
+        padding: var(--space-lg) 24px var(--space-2xl);
         color: var(--text-on-dark);
         text-align: center;
         font-weight: 600;
@@ -183,108 +200,108 @@
   <body>
     <main class="content-panel">
       <section class="hero">
-        <div class="container">
-          <div class="hero-content">
-            <h1>Sarah Bhas</h1>
-            <p class="lead">
-              Trying to build the communities I want to see in the world
-            </p>
-          </div>
-        </div>
+        <h1>Sarah Bhaskaran</h1>
+        <p class="lead">
+          <i>Trying to build the communities I want to see in the world</i>
+        </p>
+        <nav class="section-nav" aria-label="Page sections">
+          <a href="#about">About Me</a>
+          <a href="#links">Links</a>
+          <a href="#contact">Contact</a>
+        </nav>
       </section>
 
-      <section id="interests">
-        <div class="container">
-          <h2 class="section-title">What I care about</h2>
+      <section id="about">
+        <h2>About Me</h2>
+        <article class="card">
+          <h3>Community Building</h3>
+          <ul>
+            <li>I am a council member of <a href="https://www.borlandgreen.com/">Borland Green</a>, a consensus-based intentional community centered around a neighborhood garden.</li>
+            <li>I crawl the network of Pittsburgh communities around dance, mutual aid, and social events.</li>
+            <li>I enjoy attending the <a href="https://communitiesconference.org/">Twin Oaks Communities Conference</a> focused on intentional communities.</li>
+          </ul>
+        </article>
 
-          <div class="stack">
-            <article class="card">
-              <h3>Community Building</h3>
-              <ul>
-                <li>I participate in the council of a consensus-based intentional community centered around a neighborhood garden.</li>
-                <li>I am a member of several local community group chats for mutual aid, partner dance, and social events.</li>
-                <li>I enjoy attending the Twin Oaks Communities Conference focused on intentional communities.</li>
+        <article class="card">
+          <h3>Partner Dancing</h3>
+          <ul>
+            <li>I am experienced at leading and following Argentine tango, blues, Lindy hop, and fusion dance.</li>
+            <li>I am passably capable of following in salsa, bachata, merengue, zouk, kizomba, contra, west coast swing, and Balboa.</li>
+            <li>
+              I have taught group and individual classes and helped organize social dance events
+              <ul class="sublist">
+                <li>President of the Argentine Tango Club of Berkeley in 2018-2020</li>
+                <li>Occasional teacher at <a href="https://bluesfusionforge.altervista.org/">Blues and Fusion Forge</a></li>
               </ul>
-            </article>
+            </li>
+          </ul>
+        </article>
 
-            <article class="card">
-              <h3>Partner Dancing</h3>
-              <ul>
-                <li>I am experienced at leading Argentine tango, blues, Lindy hop, and fusion dance.</li>
-                <li>I am passably capable of following in salsa, bachata, merengue, zouk, kizomba, contra, west coast swing, and Balboa.</li>
-                <li>I have taught group and individual classes and helped organize social dance events, for example as president of the Argentine Tango Club of my university.</li>
-              </ul>
-            </article>
+        <article class="card">
+          <h3>Software Engineering</h3>
+          <ul>
+            <li>I am an Android developer on the Current User Retention Team at Duolingo.</li>
+            <li>I pursued tech out of a desire to apply this problem-solving to areas related to the social sciences and environmentalism.</li>
+          </ul>
+        </article>
 
-            <article class="card">
-              <h3>Software Engineering</h3>
-              <ul>
-                <li>I am primarily an Android developer.</li>
-                <li>I pursued tech out of a desire to apply this problem-solving to areas related to the social sciences and environmentalism.</li>
-              </ul>
-            </article>
-
-            <div class="highlight-box">
-              <h3>Other interests</h3>
-              <ul>
-                <li>Writing — see my <a href="https://sarahbhas.substack.com" target="_blank">Substack</a></li>
-                <li>
-                  Reading — some books I've found influential and enjoyable:
+        <article class="card">
+          <h3>Other interests</h3>
+          <ul>
+            <li>Writing; see my <a href="https://sarahbhas.substack.com" target="_blank">Substack</a></li>
+            <li>
+              Reading; here are some books I've found influential and enjoyable:
+              <ul class="sublist">
+                <li><strong>Childhood</strong>
                   <ul class="sublist">
-                    <li><strong>Childhood</strong>
-                      <ul class="sublist">
-                        <li>Dragonriders of Pern</li>
-                        <li>Hatchet</li>
-                        <li>Eragon</li>
-                        <li>Game of Thrones</li>
-                      </ul>
-                    </li>
-                    <li><strong>Adulthood</strong>
-                      <ul class="sublist">
-                        <li>Nonviolent Communication</li>
-                        <li>High Conflict</li>
-                        <li>A Deadly Education</li>
-                      </ul>
-                    </li>
+                    <li>Dragonriders of Pern</li>
+                    <li>Hatchet</li>
+                    <li>Eragon</li>
+                    <li>Game of Thrones</li>
                   </ul>
                 </li>
-                <li>Gardening</li>
-                <li>Philosophy — I have never studied it formally or read many of the foundational texts, but I enjoy discussing it.</li>
+                <li><strong>Adulthood</strong>
+                  <ul class="sublist">
+                    <li>Nonviolent Communication</li>
+                    <li>High Conflict</li>
+                    <li>A Deadly Education</li>
+                  </ul>
+                </li>
               </ul>
-            </div>
+            </li>
+            <li>Gardening</li>
+            <li>Philosophy; I have never studied it formally or read many of the foundational texts, but I enjoy discussing it.</li>
+          </ul>
+        </article>
 
-            <div class="highlight-box">
-              <h3>Potential future interests</h3>
-              <ul>
-                <li>Might be interested in pursuing a career related to conflict resolution.</li>
-                <li>Could get into improv comedy.</li>
-              </ul>
-            </div>
+        <article class="card">
+          <h3>Potential future interests</h3>
+          <ul>
+            <li>I am investigating whether I would be interested in pursuing a career related to conflict resolution.</li>
+            <li>I could probably get into improv comedy if I chose to spend my time that way.</li>
+          </ul>
+        </article>
 
-            <div class="highlight-box">
-              <h3>Miscellaneous fun facts</h3>
-              <ul>
-                <li>I enjoyed the em dash before it was uncool.</li>
-                <li>I never really got into the habit of listening to music because I didn't do it as a kid (though I love many musics).</li>
-              </ul>
-            </div>
-          </div>
-        </div>
+        <article class="card">
+          <h3>Miscellaneous fun facts</h3>
+          <ul>
+            <li>I enjoyed the em dash before it was uncool.</li>
+            <li>I never really got into the habit of listening to music because I didn't do it as a kid (though I love many musics).</li>
+          </ul>
+        </article>
+      </section>
+
+      <section id="links">
+        <h2>Links</h2>
+        <p><strong>Substack:</strong> <a href="https://sarahbhas.substack.com" target="_blank">sarahbhas.substack.com</a></p>
       </section>
 
       <section id="contact">
-        <div class="container">
-          <h2 class="section-title">Get in touch</h2>
-          <div class="contact-box">
-            <p><strong>Email:</strong> sarahbhas at gmail dot com</p>
-            <p><strong>Substack:</strong> <a href="https://sarahbhas.substack.com" target="_blank">sarahbhas.substack.com</a></p>
-          </div>
-        </div>
+        <h2>Contact</h2>
+        <p><strong>Email:</strong> sarahbhas at gmail dot com</p>
       </section>
     </main>
 
-    <footer>
-      <div class="container">© 2026 Sarah Bhas</div>
-    </footer>
+    <footer>© 2026 Sarah Bhas</footer>
   </body>
 </html>
